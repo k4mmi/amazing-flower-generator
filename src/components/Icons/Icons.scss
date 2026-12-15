@@ -1,0 +1,31 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.icon {
+
+   #show24,
+   #show32 {
+      #dot {
+         animation: showDot 3s infinite alternate ease-in-out;
+      }
+
+      @keyframes showDot {
+         0% {
+            translate: -5% 0;
+         }
+
+         40% {
+            translate: 5% 0;
+         }
+
+         60% {
+            translate: 5% 0;
+         }
+
+         100% {
+            translate: 15% 0;
+         }
+      }
+   }
+}

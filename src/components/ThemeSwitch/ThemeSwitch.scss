@@ -1,0 +1,15 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.themeSwitch {
+   @include simpleText;
+
+   &__iconBox {
+      zoom: .8;
+   }
+
+   &__icon {
+      fill: $colorFg1;
+   }
+}

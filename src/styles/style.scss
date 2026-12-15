@@ -1,0 +1,66 @@
+@use './fonts' as *;
+@use './variables' as *;
+@use './mixins' as *;
+@use './themes' as *;
+@use './reset' as *;
+
+* {
+	box-sizing: border-box;
+	text-rendering: geometricPrecision;
+	scrollbar-width: thin;
+	scrollbar-color: $colorFg7 transparent;
+	scroll-behavior: smooth;
+	user-select: none;
+}
+
+html,
+body,
+#root {
+	height: 100%;
+	background: $colorBg1;
+	position: relative;
+}
+
+#root {
+	display: grid;
+	grid-template-rows: repeat(1, minmax(0, 1fr));
+	grid-template-columns: minmax(0, 1fr) 400px;
+	overflow: clip;
+
+	@media (width <=$responsiveLarge) {
+		grid-template-rows: minmax(0, 40%) minmax(0, 60%);
+		grid-template-columns: repeat(1, minmax(0, 1fr));
+	}
+}
+
+// html {
+// 	background: $colorBgStatic1;
+// }
+
+// body {
+// 	background: $colorBg2;
+// }
+
+::selection {
+	color: $colorFg4;
+	background: $colorBg4;
+}
+
+// Make image alts more visible
+img {
+	color: #F0F;
+}
+
+input,
+textarea,
+button,
+select,
+a {
+	-webkit-tap-highlight-color: transparent; // Hide fucking ugly android chromium outline 
+}
+
+a,
+button,
+select {
+	cursor: pointer; // Show pointer for all buttons and links as default 
+}

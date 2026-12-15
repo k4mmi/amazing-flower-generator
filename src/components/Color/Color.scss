@@ -1,0 +1,238 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.color {
+   display: flex;
+   flex-direction: column;
+   gap: $spaceExtraSmall;
+   width: 100%;
+   @include smallText;
+
+   @media (width <=$responsiveSmall) {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+   }
+
+   &__name {
+      @include simpleText;
+   }
+
+   &__inputWrapper {
+      color: $colorFg1;
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 30px;
+      align-items: center;
+      position: relative;
+
+      &--active {
+         background: $colorBg1;
+
+         .color__input {
+            border-color: $colorFg1;
+            color: $colorFg7;
+         }
+      }
+
+      &:hover {
+         background: $colorBg1;
+      }
+   }
+
+   &__hash {
+      user-select: none;
+      pointer-events: none;
+      position: absolute;
+      padding-left: $spaceSmall;
+      color: $colorFg7;
+   }
+
+   &__input {
+      width: 100%;
+      height: 100%;
+      font-weight: 500;
+      padding-left: calc($spaceMedium);
+      padding-right: $spaceSmall;
+      border: $colorFg6 solid $borderWidth;
+
+      &:active,
+      &:focus {
+         background: $colorBg1;
+         outline: none;
+         border-color: $colorFg1;
+      }
+   }
+
+   &__wrapper {
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      width: 100%;
+
+      @media (width <=$responsiveSmall) {
+         max-width: 110px;
+      }
+   }
+
+   &__colorBox {
+      height: 100%;
+      aspect-ratio: 1/1;
+      padding: $spaceExtraSmall;
+      height: calc(30px - $spaceExtraSmall);
+      position: absolute;
+      right: calc($spaceExtraSmall / 2);
+      z-index: 99;
+      cursor: pointer;
+
+      &:hover {
+         opacity: .8;
+      }
+
+      &:hover .color__color {
+         border-color: $colorFg1;
+      }
+   }
+
+   &__color {
+      border: $colorFg7 solid $borderWidth;
+      background: #ff0000;
+      width: 100%;
+      height: 100%;
+   }
+
+   &__colorPicker {
+      z-index: 9999;
+      width: 100%;
+      border: $colorFg1 solid $borderWidth;
+      border-top-color: $colorFg7;
+      background: $colorBg2;
+      padding: $spaceSmall;
+      flex-direction: column;
+      gap: $spaceExtraSmall;
+      margin-top: -1px;
+
+      @media (width <=$responsiveLarge) {
+         padding-bottom: $spaceMedium;
+         position: fixed;
+         max-width: calc(100% - $spaceLarge *2);
+         left: 0;
+         margin: $spaceLarge;
+         top: 15vh;
+      }
+
+      display: none; // Hide the picker
+   }
+
+   &__colorPickerBar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      display: none;
+
+      @media (width <=$responsiveLarge) {
+         display: flex;
+      }
+   }
+
+   &__pickerName {
+      @include simpleText;
+      margin-bottom: 4px;
+   }
+
+   &__pickerClose {
+      @include simpleText;
+      border: $borderWidth solid $colorFg7;
+      padding: 0 $spaceExtraSmall;
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: center;
+
+      &--bottom {
+         margin-bottom: 0;
+         margin-top: 4px;
+         width: 100%;
+         max-width: 60px;
+      }
+
+      &:hover {
+         background: $colorBg1;
+      }
+   }
+
+   &__colorPickerFooter {
+      display: flex;
+
+      justify-content: end;
+
+      @media (width <=$responsiveLarge) {
+         display: none;
+      }
+   }
+}
+
+// Color picker theme
+// https://github.com/react-component/color-picker/blob/master/assets/index.less
+
+.rc-color-picker {
+   display: block;
+   width: max-content;
+   min-width: 100px;
+
+   &-panel {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+   }
+
+   &-select {
+      .rc-color-picker-palette {
+         min-height: 80px;
+         overflow: clip;
+         border: $colorFg7 solid $borderWidth;
+         cursor: crosshair;
+
+         @media (width <=$responsiveLarge) {
+            height: 40vh;
+         }
+      }
+
+      margin-bottom: $spaceMedium;
+   }
+
+   &-saturation {
+      position: absolute;
+      inset: 0px;
+   }
+
+   &-handler {
+      box-sizing: border-box;
+      width: 12px;
+      height: 12px;
+      border: $borderWidth solid $colorFg1;
+      outline: $colorFg3 solid $borderWidth;
+   }
+
+   &-handler-sm {
+      width: 12px;
+      height: 12px;
+      border: $colorFg1 solid $borderWidth;
+      cursor: pointer;
+   }
+
+   &-slider {
+      width: 100%;
+      border: $colorFg7 solid $borderWidth;
+      cursor: pointer;
+
+      @media (width <=$responsiveLarge) {
+         display: none;
+      }
+
+      .rc-color-picker-palette {
+         height: 4px;
+      }
+   }
+}

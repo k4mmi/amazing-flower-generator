@@ -1,0 +1,39 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.button {
+   height: 55px;
+   padding: 0 $spaceLarge;
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   width: 100%;
+
+   @media (width <=$responsiveLarge) {
+      height: 40px;
+   }
+
+   &--primary {
+      background: $colorBg4;
+      color: $colorFg4;
+      @include buttonText;
+
+      &:hover,
+      &:active {
+         background: $colorBg6;
+      }
+   }
+
+   &--secondary {
+      // background: $colorBg2;
+      color: $colorFg1;
+      border: $colorFg1 solid $borderWidth;
+      @include buttonText;
+
+      &:hover {
+         background: $colorBg5;
+      }
+   }
+
+}

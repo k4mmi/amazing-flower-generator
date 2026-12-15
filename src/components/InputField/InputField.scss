@@ -1,0 +1,66 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.inputField {
+   padding-bottom: 2px;
+   @include smallText;
+   position: relative;
+   width: 100px;
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+
+   &__name {
+      @include simpleText;
+      margin-bottom: $spaceExtraSmall;
+   }
+
+   &__wrapper {
+      color: $colorFg1;
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      height: 30px;
+      align-items: center;
+      position: relative;
+      margin-bottom: $spaceExtraSmall;
+      gap: $spaceSmall;
+   }
+
+   &__input {
+      width: 100%;
+      height: 100%;
+      font-weight: 500;
+      padding-left: $spaceSmall;
+      padding-right: $spaceSmall;
+      border: $colorFg6 solid $borderWidth;
+
+      &:hover {
+         background: $colorBg1;
+      }
+
+      &:active,
+      &:focus {
+         background: $colorBg1;
+         outline: none;
+         border-color: $colorFg1;
+      }
+   }
+
+   &__description {
+      @include smallText;
+   }
+
+   &__button {
+      color: $colorFg1;
+      border: $colorFg7 solid $borderWidth;
+      @include buttonText;
+
+      height: 100%;
+      padding: 0 $spaceSmall;
+      &:hover {
+         background: $colorBg1;
+      }
+   }
+}

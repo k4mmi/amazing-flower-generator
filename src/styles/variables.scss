@@ -1,0 +1,29 @@
+@use './fonts' as *;
+
+// RESPONSIVE DESIGN
+$responsiveExtraSmall: 350px;
+$responsiveSmall: 576px;
+$responsiveMedium: 768px;
+$responsiveLarge: 992px;
+$responsiveExtraLarge: 1200px;
+
+// SPACES
+$spaceExtraSmall: 4px;
+$spaceSmall: 8px;
+$spaceMedium: 16px;
+$spaceLarge: 32px;
+$spaceExtraLarge: 64px;
+//DURATIONS
+$animationSpeedExtraSlow: 800ms;
+$animationSpeedSlow: 400ms;
+$animationSpeedNormal: 200ms;
+$animationSpeedFast: 100ms;
+$animationSpeedExtraFast: 50ms;
+
+// OTHER (fun and more!!!)
+$borderWidth: 1px;
+$maxWidth: 1920px;
+
+// FONTS
+$fontRoman: "IBM Plex Mono Roman", monospace;
+$fontItalic: "IBM Plex Mono Italic", monospace;

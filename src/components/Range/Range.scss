@@ -1,0 +1,126 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.range {
+   display: flex;
+   flex-direction: column;
+   gap: calc($spaceExtraSmall / 2);
+   margin-bottom: $spaceExtraSmall;
+
+   &__text {
+      display: flex;
+      flex-direction: row;
+      justify-content: space-between;
+      width: 100%;
+   }
+
+   &__name {
+      @include simpleText;
+   }
+
+   &__value {
+      @include smallText;
+   }
+
+   &__wrapper {
+      width: 100%;
+      margin-bottom: $spaceExtraSmall;
+   }
+
+   &__input {
+      width: 100%;
+      height: 25px;
+      outline: none;
+      appearance: none;
+      height: 2px;
+      background: $colorFg6;
+      pointer-events: none;
+   }
+
+   &__input::-moz-range-thumb {
+      height: $spaceMedium;
+      width: $spaceLarge;
+      background: linear-gradient(transparent 30%, $colorBg4 0%, $colorBg4 70%, transparent 0%);
+      border-radius: 0;
+      position: relative;
+      border: none;
+      cursor: pointer;
+      transition: $animationSpeedFast scale;
+      pointer-events: all;
+
+      &:hover {
+         background: linear-gradient(transparent 30%, $colorBg6 0%, $colorBg6 70%, transparent 0%);
+      }
+
+      &:active {
+         scale: 1.1;
+         background: linear-gradient(transparent 30%, $colorBg6 0%, $colorBg6 70%, transparent 0%);
+      }
+
+      @media (width <=$responsiveSmall) {
+         height: $spaceLarge;
+         width: $spaceExtraLarge;
+         background: linear-gradient(transparent 40%, $colorBg4 0%, $colorBg4 60%, transparent 0%);
+
+         &:hover {
+            background: linear-gradient(transparent 40%, $colorBg6 0%, $colorBg6 60%, transparent 0%);
+         }
+
+         &:active {
+            background: linear-gradient(transparent 40%, $colorBg6 0%, $colorBg6 60%, transparent 0%);
+         }
+      }
+
+   }
+
+   &__input::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: $spaceMedium;
+      width: $spaceLarge;
+      margin-top: calc($spaceSmall / -2 - 2px);
+      background: linear-gradient(transparent 30%, $colorBg4 0%, $colorBg4 70%, transparent 0%);
+      border-radius: none;
+      border: none;
+      cursor: pointer;
+      pointer-events: all;
+
+      &:hover {
+         background: linear-gradient(transparent 30%, $colorBg6 0%, $colorBg6 70%, transparent 0%);
+      }
+
+      &:active {
+         scale: 1.1;
+         background: linear-gradient(transparent 30%, $colorBg6 0%, $colorBg6 70%, transparent 0%);
+      }
+
+      @media (width <=$responsiveSmall) {
+         height: $spaceLarge;
+         width: $spaceExtraLarge;
+         background: linear-gradient(transparent 40%, $colorBg4 0%, $colorBg4 60%, transparent 0%);
+         margin-top: calc($spaceLarge / -2 + 1px);
+
+         &:hover {
+            background: linear-gradient(transparent 40%, $colorBg6 0%, $colorBg6 60%, transparent 0%);
+         }
+
+         &:active {
+            background: linear-gradient(transparent 40%, $colorBg6 0%, $colorBg6 60%, transparent 0%);
+         }
+      }
+   }
+
+   &__input::-moz-range-progress {
+      border-radius: 0;
+      height: 2px;
+      background: $colorFg7;
+   }
+
+   /* Chrome, Edge, Safari */
+   &__input::-webkit-slider-runnable-track {
+      height: 2px;
+      background: linear-gradient(90deg, $colorFg7 calc(7px + (100% - 14px) * var(--range-progress, 0)), $colorFg6 0);
+      border: 0;
+      border-radius: 0;
+   }
+}

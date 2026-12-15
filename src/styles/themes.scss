@@ -1,0 +1,62 @@
+@use './variables' as *;
+@use './colors' as *;
+
+// THEMES
+
+*[data-theme="light"] {
+
+   --colorBg1: #{$light};
+   --colorBg2: #{$white};
+   --colorBg3: #{$dark};
+   --colorBg4: #{$black};
+   --colorBg5: #{$lightGray};
+   --colorBg6: #{$darkGray};
+   --colorBg7: #{$gray};
+
+   --colorFg1: #{$black};
+   --colorFg2: #{$dark};
+   --colorFg3: #{$light};
+   --colorFg4: #{$white};
+   --colorFg5: #{$darkGray};
+   --colorFg6: #{$lightGray};
+   --colorFg7: #{$gray};
+}
+
+*[data-theme="dark"] {
+
+   --colorBg1: #{$black};
+   --colorBg2: #{$dark};
+   --colorBg3: #{$light};
+   --colorBg4: #{$white};
+   --colorBg5: #{$darkGray};
+   --colorBg6: #{$lightGray};
+   --colorBg7: #{$gray};
+
+   --colorFg1: #{$white};
+   --colorFg2: #{$light};
+   --colorFg3: #{$dark};
+   --colorFg4: #{$black};
+   --colorFg5: #{$lightGray};
+   --colorFg6: #{$darkGray};
+   --colorFg7: #{$gray};
+}
+
+// SASS VARIABLES
+
+// Background
+$colorBg1: var(--colorBg1);
+$colorBg2: var(--colorBg2);
+$colorBg3: var(--colorBg3);
+$colorBg4: var(--colorBg4);
+$colorBg5: var(--colorBg5);
+$colorBg6: var(--colorBg6);
+$colorBg7: var(--colorBg7);
+
+// Foreground
+$colorFg1: var(--colorFg1);
+$colorFg2: var(--colorFg2);
+$colorFg3: var(--colorFg3);
+$colorFg4: var(--colorFg4);
+$colorFg5: var(--colorFg5);
+$colorFg6: var(--colorFg6);
+$colorFg7: var(--colorFg7);

@@ -1,0 +1,12 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.row {
+   display: flex;
+   flex-direction: row;
+   gap: $spaceSmall;
+   width: 100%;
+   justify-content: space-between;
+   height: fit-content;
+}

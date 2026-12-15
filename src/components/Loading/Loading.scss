@@ -1,0 +1,9 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.loading {
+   padding: $spaceMedium;
+   @include simpleText;
+   background: $colorBg2;
+}

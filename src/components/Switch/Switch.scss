@@ -1,0 +1,40 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.switch {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   width: 100%;
+
+   &__name {
+      @include simpleText;
+   }
+
+   &__switch {
+      height: 20px;
+      width: 60px;
+      border: $colorFg7 solid $borderWidth;
+      padding: $spaceExtraSmall;
+
+      &:hover {
+         background: $colorBg1;
+      }
+   }
+
+   &__handle {
+      display: flex;
+      width: 50%;
+      height: 100%;
+      transition: background $animationSpeedFast ease-in-out;
+
+      &--true {
+         background: $colorBg4;
+      }
+
+      &--false {
+         background: $colorBg7;
+      }
+   }
+}

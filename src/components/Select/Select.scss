@@ -1,0 +1,101 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+@use '../../styles/themes.scss' as *;
+
+.select {
+   display: flex;
+   flex-direction: column;
+   gap: $spaceExtraSmall;
+   width: 100%;
+
+   &__name {
+      @include simpleText;
+   }
+
+   &__wrapper {
+      color: $colorFg1;
+      position: relative;
+      width: 100%;
+   }
+
+   &__selected {
+      height: 30px;
+      padding-left: $spaceSmall;
+      padding-right: $spaceSmall;
+      display: flex;
+      align-items: center;
+      border: $colorFg7 solid $borderWidth;
+      cursor: pointer;
+      width: 100%;
+      text-wrap: nowrap;
+      overflow: clip;
+      @include smallText;
+      color: $colorFg1;
+      position: relative;
+
+      @media (width <=$responsiveSmall) {
+         height: 25px;
+      }
+
+      &:hover {
+         background: $colorBg1;
+      }
+
+      &::after {
+         content: "";
+         display: flex;
+         width: $spaceSmall;
+         height: $spaceSmall;
+         position: absolute;
+         right: $spaceSmall;
+         rotate: 45deg;
+         border-bottom: $colorFg7 solid $borderWidth;
+         border-right: $colorFg7 solid $borderWidth;
+         margin-bottom: 5px;
+         transition: $animationSpeedFast rotate, $animationSpeedFast margin-bottom;
+      }
+
+      &--active {
+         background: $colorBg1;
+
+         &::after {
+            rotate: 225deg;
+            margin-bottom: -5px;
+         }
+      }
+   }
+
+   &__list {
+      position: absolute;
+      border: $colorFg7 solid $borderWidth;
+      border-top: none;
+      border-bottom: none;
+      width: 100%;
+      background: $colorBg2;
+      flex-direction: column;
+      display: none; // for open/close
+      overflow: clip;
+      z-index: 10;
+   }
+
+   &__item {
+      cursor: pointer;
+      border-bottom: $colorFg7 solid $borderWidth;
+      height: 25px;
+      padding-left: $spaceSmall;
+      padding-right: $spaceSmall;
+      display: flex;
+      align-items: center;
+      text-wrap: nowrap;
+      overflow: clip;
+      @include smallText;
+
+      &:hover {
+         background: $colorBg1;
+      }
+
+      @media (width <=$responsiveSmall) {
+         height: 22.5px;
+      }
+   }
+}
