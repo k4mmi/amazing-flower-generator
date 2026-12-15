@@ -230,7 +230,6 @@ export default function SidePanel({
             <ThemeSwitch />
          </header>
          <div className="sidePanel__wrapper sidePanel__wrapper--settingsBar">
-            {/* <div className="sidePanel__gradient sidePanel__gradient--top"></div> */}
             <Size refWidth={refSizeWidth} refHeight={refSizeHeight} />
             <InputField name="Seed" ref={refSeed} description={seedDescription} />
             <Range name={"Number of Plants"} min={0} max={50} ref={refPlantCount} defaultValue={10} step={1} />
@@ -242,8 +241,7 @@ export default function SidePanel({
             <Color name={"Petals"} ref={refFlower2} defaultValue={"412A82"} />
             <Color name={"Centers"} ref={refFlower3} defaultValue={"9C90BD"} />
             <Color name={"Stems"} ref={refFlower1} defaultValue={"41482B"} />
-            <Color name={"Background"} ref={refBgColor} defaultValue={"D0EA84"} />
-            {/* <div className="sidePanel__gradient sidePanel__gradient--bottom"></div> */}
+            <Color name={"Background"} ref={refBgColor} defaultValue={"C5DB83"} />
          </div>
          <div className="sidePanel__wrapper sidePanel__wrapper--buttonBar">
             <Row>
