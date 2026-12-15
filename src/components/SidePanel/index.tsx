@@ -238,7 +238,7 @@ export default function SidePanel({
             <Range name={"Grain"} min={0} max={.6} ref={noiseDensityRange} defaultValue={0} step={.1} />
             <Range name={"Scale"} min={.5} max={5} ref={scaleRange} defaultValue={1} step={.1} />
             <Switch name="Posterization" ref={refPosterize} defaultValue={false} />
-            <Switch name="Depth" ref={refDepth} defaultValue={true} />
+            <Switch name="Depth" ref={refDepth} defaultValue={false} />
             <Color name={"Petals"} ref={refFlower2} defaultValue={"412A82"} />
             <Color name={"Centers"} ref={refFlower3} defaultValue={"9C90BD"} />
             <Color name={"Stems"} ref={refFlower1} defaultValue={"41482B"} />
