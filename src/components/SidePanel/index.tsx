@@ -239,10 +239,10 @@ export default function SidePanel({
             <Range name={"Scale"} min={.5} max={5} ref={scaleRange} defaultValue={1} step={.1} />
             <Switch name="Posterization" ref={refPosterize} defaultValue={false} />
             <Switch name="Depth" ref={refDepth} defaultValue={true} />
-            <Color name={"Petals"} ref={refFlower2} defaultValue={"3b0072"} />
-            <Color name={"Centers"} ref={refFlower3} defaultValue={"9e6bce"} />
-            <Color name={"Stems"} ref={refFlower1} defaultValue={"2b3f2f"} />
-            <Color name={"Background"} ref={refBgColor} defaultValue={"e2ff92"} />
+            <Color name={"Petals"} ref={refFlower2} defaultValue={"412A82"} />
+            <Color name={"Centers"} ref={refFlower3} defaultValue={"9C90BD"} />
+            <Color name={"Stems"} ref={refFlower1} defaultValue={"41482B"} />
+            <Color name={"Background"} ref={refBgColor} defaultValue={"D0EA84"} />
             {/* <div className="sidePanel__gradient sidePanel__gradient--bottom"></div> */}
          </div>
          <div className="sidePanel__wrapper sidePanel__wrapper--buttonBar">
