@@ -115,6 +115,7 @@
       margin-top: -1px;
 
       @media (width <=$responsiveLarge) {
+         border-top-color: $colorFg1;
          padding-bottom: $spaceMedium;
          position: fixed;
          max-width: calc(100% - $spaceLarge *2);
@@ -226,10 +227,6 @@
       width: 100%;
       border: $colorFg7 solid $borderWidth;
       cursor: pointer;
-
-      @media (width <=$responsiveLarge) {
-         display: none;
-      }
 
       .rc-color-picker-palette {
          height: 4px;

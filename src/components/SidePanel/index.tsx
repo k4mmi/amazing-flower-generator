@@ -223,6 +223,12 @@ export default function SidePanel({
 
    }, []);
 
+   const r = Math.floor(Math.random() * 2);
+   const template: any = [
+      ["ffffff", "fea600", "3e422c", "1e1e18"],
+      ["412a82", "9c90bd", "41482b", "c5dB83"],
+   ];
+
    return (
       <div className="sidePanel">
          <header className="sidePanel__wrapper sidePanel__wrapper--topBar">
@@ -238,10 +244,10 @@ export default function SidePanel({
             <Range name={"Scale"} min={.5} max={5} ref={scaleRange} defaultValue={1} step={.1} />
             <Switch name="Posterization" ref={refPosterize} defaultValue={false} />
             <Switch name="Depth" ref={refDepth} defaultValue={false} />
-            <Color name={"Petals"} ref={refFlower2} defaultValue={"412A82"} />
-            <Color name={"Centers"} ref={refFlower3} defaultValue={"9C90BD"} />
-            <Color name={"Stems"} ref={refFlower1} defaultValue={"41482B"} />
-            <Color name={"Background"} ref={refBgColor} defaultValue={"C5DB83"} />
+            <Color name={"Petals"} ref={refFlower2} defaultValue={template[r][0]} />
+            <Color name={"Centers"} ref={refFlower3} defaultValue={template[r][1]} />
+            <Color name={"Stems"} ref={refFlower1} defaultValue={template[r][2]} />
+            <Color name={"Background"} ref={refBgColor} defaultValue={template[r][3]} />
          </div>
          <div className="sidePanel__wrapper sidePanel__wrapper--buttonBar">
             <Row>

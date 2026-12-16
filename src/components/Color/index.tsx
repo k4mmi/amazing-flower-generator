@@ -10,6 +10,7 @@ export default function Color({ name = "name", defaultValue = "ff0000", ref }: {
 
    const colorButton: any = useRef(null);
    const closeButton: any = useRef(null);
+   const closeButton2: any = useRef(null);
    const colorPickerRef: any = useRef(null);
    const wrapperRef: any = useRef(null);
 
@@ -54,6 +55,7 @@ export default function Color({ name = "name", defaultValue = "ff0000", ref }: {
          }
       }
       closeButton.current.addEventListener("click", closeList);
+      closeButton2.current.addEventListener("click", closeList);
       ref.current.addEventListener("change", closeList);
 
       function mouseLeave() {
@@ -109,7 +111,7 @@ export default function Color({ name = "name", defaultValue = "ff0000", ref }: {
                      setColor(color.toHexString().slice(1))
                   }} />
                <div className="color__colorPickerFooter">
-                  <button className="color__pickerClose color__pickerClose--bottom" ref={closeButton}>Done</button>
+                  <button className="color__pickerClose color__pickerClose--bottom" ref={closeButton2}>Done</button>
                </div>
             </div>
          </div>
